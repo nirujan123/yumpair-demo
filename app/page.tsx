@@ -1,64 +1,99 @@
-import Image from "next/image";
+export default function YumPairLandingPage() {
+  const popularPairs = [
+    { name: "Strawberries + Balsamic", votes: 482 },
+    { name: "Peanut butter + Banana", votes: 365 },
+    { name: "Tomato + Basil", votes: 541 },
+    { name: "Apple + Cheddar", votes: 219 },
+  ];
 
-export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="min-h-screen bg-[#f7f6f3] text-[#6f5634]">
+      <header className="w-full px-10 py-8 md:px-20 lg:px-32">
+        <div className="mx-auto flex max-w-7xl items-center justify-between">
+          <div className="text-2xl font-semibold tracking-wide">YumPair Demo</div>
+
+          <nav className="flex items-center gap-8 text-xl text-[#c6ab62]">
+            <a href="#" className="transition hover:opacity-80">
+              Home
+            </a>
+            <a href="#" className="transition hover:opacity-80">
+              Make a YumPair
+            </a>
+          </nav>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+      </header>
+
+      <main>
+        <section className="px-10 pb-24 pt-10 md:px-20 lg:px-32 lg:pb-36 lg:pt-16">
+          <div className="mx-auto grid max-w-7xl grid-cols-1 lg:grid-cols-2">
+            <div />
+
+            <div className="max-w-3xl justify-self-start lg:justify-self-end">
+              <h1 className="max-w-2xl text-6xl font-extrabold leading-[0.96] tracking-tight text-[#6a4b33] md:text-7xl">
+                Discover delicious
+                <br />
+                ingredient pairings
+              </h1>
+
+              <p className="mt-10 max-w-2xl text-2xl leading-relaxed text-[#c8ad62]">
+                Pick two ingredients to create a pairing, vote it up or down, and explore what the
+                community finds most yummy.
+              </p>
+
+              <div className="mt-12 flex flex-wrap items-center gap-10">
+                <button className="rounded-xl bg-[#16e2e2] px-10 py-5 text-2xl font-bold text-white shadow-sm transition hover:scale-[1.01] hover:opacity-95">
+                  Make a YumPair
+                </button>
+                <button className="text-2xl text-[#bfbab3] transition hover:text-[#9e978d]">
+                  Browse pairings
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="px-10 py-16 md:px-20 lg:px-32 lg:py-24">
+          <div className="mx-auto max-w-7xl">
+            <h2 className="text-center text-5xl font-extrabold tracking-tight text-[#715433]">
+              Popular pairs
+            </h2>
+
+            <div className="mt-20 grid grid-cols-1 gap-14 md:grid-cols-2 lg:grid-cols-4 lg:gap-16">
+              {popularPairs.map((pair) => (
+                <div key={pair.name} className="min-h-[90px]">
+                  <div className="text-3xl font-medium leading-snug text-[#79737b]">
+                    {pair.name}
+                  </div>
+                  <div className="mt-2 text-xl text-[#d7d4cf]">{pair.votes} votes</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="px-10 pb-20 pt-24 md:px-20 lg:px-32 lg:pb-28 lg:pt-28">
+          <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-16 lg:grid-cols-2 lg:gap-24">
+            <div className="max-w-3xl">
+              <h2 className="text-5xl font-extrabold tracking-tight text-[#6c5235]">
+                What is YumPair?
+              </h2>
+              <p className="mt-8 text-2xl leading-relaxed text-[#c9b083]">
+                YumPair is a simple, social way to discover unexpected flavor matches. Create
+                pairings like “strawberries + balsamic”, see how others react, and find trending
+                combos powered by community votes and a tasty ranking algorithm.
+              </p>
+            </div>
+
+            <div className="pt-6 lg:pt-10">
+              <h3 className="text-4xl font-medium text-[#8e742c]">
+                Ready to craft your next YumPair?
+              </h3>
+              <button className="mt-8 w-full rounded-xl bg-[#16e2e2] px-8 py-6 text-2xl font-bold text-white shadow-sm transition hover:scale-[1.01] hover:opacity-95">
+                Start pairing
+              </button>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
   );
